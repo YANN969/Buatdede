@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Maafin Aku Dong, Pacarku Lucu! 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* biar lebih imut, ga sengaja select text */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+            background-attachment: fixed;
+            font-family: 'Comic Neue', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Emoji', 'Apple Color Emoji', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* animasi bouncy floating hearts di background */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatHeart linear forwards;
+        }
+
+        /* kartu utama */
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(3px);
+            border-radius: 80px 80px 80px 40px;
+            max-width: 550px;
+            width: 100%;
+            padding: 30px 25px 45px 25px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.2), 0 0 0 12px #fff9, 0 0 0 14px #ffb7c5;
+            text-align: center;
+            transition: transform 0.3s ease;
+            z-index: 10;
+            animation: masukinKartu 0.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+
+        @keyframes masukinKartu {
+            from {
+                opacity: 0;
+                transform: scale(0.7) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* kepala beruang / karakter imut */
+        .character {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .bear-face {
+            background-color: #f8c8b0;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 10px 0 #d99e7c;
+            animation: goyangPeluk 2s infinite ease-in-out;
+        }
+
+        @keyframes goyangPeluk {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .ear {
+            position: absolute;
+            background: #f8c8b0;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            top: -15px;
+            box-shadow: 0 5px 0 #d99e7c;
+        }
+
+        .ear-left {
+            left: -5px;
+        }
+        .ear-right {
+            right: -5px;
+        }
+        .ear-inner {
+            width: 25px;
+            height: 25px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: 10px;
+        }
+
+        .face-details {
+            position: relative;
+            top: 35px;
+        }
+
+        .eyes {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .eye {
+            width: 18px;
+            height: 22px;
+            background: #4a2e2a;
+            border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .blush {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .blush-item {
+            width: 20px;
+            height: 12px;
+            background: #ffaaa5;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .mouth {
+            margin-top: 12px;
+            font-size: 30px;
+            animation: nangisCengir 1s infinite alternate;
+        }
+
+        @keyframes nangisCengir {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); text-shadow: 0 0 3px #ff8282; }
+        }
+
+        /* teks utama */
+        h1 {
+            font-size: 2.2rem;
+            color: #c53a5f;
+            margin-top: 10px;
+            text-shadow: 3px 3px 0 #ffe0e7;
+            letter-spacing: -1px;
+        }
+
+        .alasan-lucu {
+            background: #fff0f3;
+            border-radius: 50px;
+            padding: 12px 18px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            display: inline-block;
+            box-shadow: inset 0 -2px 0 #ffb7c5, 0 8px 12px rgba(0,0,0,0.05);
+        }
+
+        /* ========= STYLING FOTO BINGKAI LUCU (TAMBAHAN) ========= */
+        .photo-frame {
+            margin: 15px auto 10px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .polaroid {
+            background: #fffef7;
+            padding: 12px 12px 18px 12px;
+            border-radius: 25px 25px 30px 30px;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15), 0 0 0 4px #ffdde3, 0 0 0 8px #ffb7c5;
+            transition: all 0.3s ease;
+            display: inline-block;
+            animation: photoWobble 3s infinite ease-in-out;
+        }
+
+        @keyframes photoWobble {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(1deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .polaroid:hover {
+            transform: scale(1.02) rotate(0deg);
+            box-shadow: 0 18px 28px rgba(0,0,0,0.2), 0 0 0 4px #ffc0d0, 0 0 0 8px #ff9eb3;
+            animation: none;
+        }
+
+        .photo-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            border: 2px solid #ffe2e8;
+            background: #fce4ec;
+        }
+
+        .photo-caption {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: #c96f8b;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .change-photo-hint {
+            background: #ffecf0;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            color: #e07a9e;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+            font-weight: normal;
+        }
+
+        /* file input tersembunyi untuk ganti foto */
+        #photoUpload {
+            display: none;
+        }
+
+        .message {
+            background: #fff6f0;
+            padding: 20px;
+            border-radius: 45px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #9b4b6e;
+            font-weight: bold;
+            border: 2px dashed #ff99aa;
+            transition: all 0.2s;
+        }
+
+        .message p {
+            margin: 10px 0;
+        }
+
+        .emoji-besar {
+            font-size: 2rem;
+            display: inline-block;
+            animation: spinLove 0.6s infinite alternate;
+        }
+
+        @keyframes spinLove {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(15deg);}
+        }
+
+        .tombol-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0 20px;
+        }
+
+        .btn {
+            border: none;
+            background: #ffb3c6;
+            padding: 12px 28px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            font-family: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #aa6f82;
+            color: #5e2e3e;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #aa6f82;
+        }
+
+        .btn-maaf {
+            background: #ff8da1;
+            color: white;
+            text-shadow: 1px 1px 0 #b1445e;
+        }
+
+        .btn-cancel {
+            background: #ffddcc;
+        }
+
+        .counter-box {
+            background: white;
+            border-radius: 90px;
+            padding: 8px 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .counter {
+            background: #ffc0d0;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 1.6rem;
+            min-width: 60px;
+        }
+
+        .gif-effect {
+            font-size: 2.2rem;
+            letter-spacing: 8px;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #c9758b;
+        }
+
+        /* animasi kocak untuk tombol */
+        .shake-animation {
+            animation: shake 0.3s ease-in-out 0s 2;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+            100% { transform: translateX(0); }
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 20px 18px 35px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 8px 20px;
+                font-size: 1.1rem;
+            }
+            .photo-img {
+                width: 140px;
+                height: 140px;
+            }
+            .polaroid {
+                padding: 8px 8px 14px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="character">
+        <div class="bear-face">
+            <div class="ear ear-left"><div class="ear-inner"></div></div>
+            <div class="ear ear-right"><div class="ear-inner"></div></div>
+            <div class="face-details">
+                <div class="eyes">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="blush">
+                    <div class="blush-item"></div>
+                    <div class="blush-item"></div>
+                </div>
+                <div class="mouth">😖💦</div>
+            </div>
+        </div>
+    </div>
+
+    <h1>💗 Aku Salah, Sayanggg 💗</h1>
+    <div class="alasan-lucu">
+        🐣 "Maafin pacar kocakmu ini, yaaa!" 🐣
+    </div>
+
+    <!-- ========= BAGIAN FOTO DENGAN BINGKAI LUCU (BISA DIGANTI) ========= -->
+    <div class="photo-frame" id="photoFrame">
+        <div class="polaroid">
+            <img src="https://placehold.co/400x400/FFB7C5/FFFFFF?text=Klik+Ganti+Foto" alt="Foto Pacar Lucu" class="photo-img" id="profilePhoto">
+            <div class="photo-caption">
+                <span>📸</span> kamu yang lucu <span>🌸</span>
+            </div>
+            <div class="change-photo-hint" id="changePhotoHint">
+                ✨ klik foto untuk ganti ✨
+            </div>
+        </div>
+    </div>
+    <input type="file" id="photoUpload" accept="image/jpeg, image/png, image/jpg, image/gif">
+
+    <div class="message" id="messageBox">
+        <p>🌸 <strong>Untuk pacarku yang paling imut & manis</strong> 🌸</p>
+        <p>Maafin aku yahh... <span class="emoji-besar">🥺👉👈</span><br>
+        Aku janji ga akan ngulangin lagi! <br>
+        Aku sayang banget sama kamu, jangan ngambek terus dong 💕</p>
+        <p class="gif-effect">🐻‍❄️✨🍰🍭</p>
+    </div>
+
+    <div class="tombol-area">
+        <button class="btn btn-maaf" id="maafinBtn">🙏 MAAPIN AKU DONG 🙏</button>
+        <button class="btn btn-cancel" id="belumMaafBtn">😤 BELUM MAAF NIH 😤</button>
+    </div>
+
+    <div class="counter-box">
+        <span>💖 Hitung Maaf : </span>
+        <span class="counter" id="counterMaaf">0</span>
+        <span>kali</span>
+    </div>
+    <div id="reaksiLucu" style="margin-top: 12px; min-height: 55px; font-size: 1.4rem; font-weight: bold;"></div>
+    <footer>✨ klik tombol maafin berkali-kali buat kejutan ✨</footer>
+</div>
+
+<script>
+    // ========== FUNGSI KEJUTAN LUCU ==========
+    let countMintaMaaf = 0;
+    const counterSpan = document.getElementById('counterMaaf');
+    const maafBtn = document.getElementById('maafinBtn');
+    const belumBtn = document.getElementById('belumMaafBtn');
+    const reaksiDiv = document.getElementById('reaksiLucu');
+
+    // array pesan random lucu setiap klik maafin
+    const pesanMaaf = [
+        "🤗 AWW, MAKASIH SAYANG! AKU SAYANG BANGET ❤️",
+        "🥰 Yeay! Kamu paling baik sedunia! 🎉",
+        "🍬 HADIAH CINTA BUAT KAMU: PELUKAN VIRTUAL 🤗💨",
+        "🐣 AKU JADI BAHAGIA BANGET! LOVE LOVE LOVE",
+        "💝 KAMU MAKHLUK PALING LUCU YANG PERNAH MAAFIN AKU",
+        "✨ SEKARANG AKU MAU TRAKTIR ES KRIM (janji!) ✨",
+        "🐻‍❄️ AKU RESMI JADI PACAR TERBAIK LAGI DONG?",
+        "🍰 NIH KUE ULANG TAHUN BUAT KAMU (walau bukan ultah) 🎂"
+    ];
+
+    // array respon kalau masih 'belum maaf' biar tambah gemes
+    const responBelumMaaf = [
+        "😭 Aku nangis bombay nih! Maafin aku dong plisss",
+        "🥺 Aku janji bakal nemenin kamu nonton drakor seharian!",
+        "🍦 Gimana kalo aku beliin es krim dua cup? MAAFIN 😭",
+        "🐣 Aku akan jadi pinguin kecil yang setia disampingmu!",
+        "💦 Aku bawa permen hati nih, maafin yaaa 💦",
+        "😖 Abis ini aku nyanyiin lagu favorit kamu!",
+        "🤲 SAYANG... AKU MINTA MAAF LAGI DENGAN GEMAS",
+        "💌 Aku kirim ciuman dari jauh *muach* maafin akuuu"
+    ];
+
+    // function untuk membuat floating hearts lucu
+    function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        const hearts = ['❤️', '💖', '💗', '💓', '🌸', '✨', '🐻', '🍰', '💕', '💞'];
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        const size = Math.random() * 20 + 20; // 20px - 40px
+        heart.style.fontSize = size + 'px';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = Math.random() * 4 + 4 + 's';
+        heart.style.opacity = Math.random() * 0.7 + 0.3;
+        document.body.appendChild(heart);
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    // fungsi untuk animasi gemetar lucu di tombol atau kartu
+    function shakeElement(el) {
+        if(!el) return;
+        el.classList.add('shake-animation');
+        setTimeout(() => {
+            el.classList.remove('shake-animation');
+        }, 300);
+    }
+
+    // ubah ekspresi mouth beruang sesuai mood
+    const mouthElement = document.querySelector('.mouth');
+    function setMood(mood) {
+        if(mood === 'maaf') {
+            mouthElement.innerHTML = '😘💖';
+            mouthElement.style.animation = 'none';
+            setTimeout(() => {
+                mouthElement.style.animation = 'nangisCengir 1s infinite alternate';
+            }, 800);
+        } else if(mood === 'nangis') {
+            mouthElement.innerHTML = '😭💦';
+        } else {
+            mouthElement.innerHTML = '😖💦';
+        }
+    }
+
+    // event tombol MAAFIN
+    function tambahMaaf() {
+        countMintaMaaf++;
+        counterSpan.innerText = countMintaMaaf;
+
+        // efek hebring
+        createFloatingHeart();
+        if (countMintaMaaf % 3 === 0) {
+            // tiap 3 kali kasih efek gemes tambahan
+            for(let i=0;i<5;i++) {
+                setTimeout(() => createFloatingHeart(), i*80);
+            }
+        }
+        // ganti ekspresi bear jadi seneng
+        setMood('maaf');
+        // tampilkan pesan random dari array pesanMaaf
+        const randomIndex = Math.floor(Math.random() * pesanMaaf.length);
+        reaksiDiv.innerHTML = `💞 ${pesanMaaf[randomIndex]} 💞`;
+        // ubah sedikit teks di message box jadi makin manis (optional)
+        const messageBox = document.getElementById('messageBox');
+        if(countMintaMaaf === 1) {
+            messageBox.innerHTML = `<p>💗 YEYYY AKHIRNYA KAMU MAAFIN 💗<br> Aku janji sayang kamu lebih dari kemaren! 🥰🐣</p><p class="gif-effect">🌈🍬🍭🎈</p>`;
+        } else if(countMintaMaaf === 5) {
+            messageBox.innerHTML = `<p>🌟 KAMU MAAFIN AKU SAMPE 5 KALI?? 🌟<br> Hati kamu selembut marshmallow! Aku sayang banget!! 💖</p><p class="gif-effect">🐻‍❄️🧸💘</p>`;
+        } else if(countMintaMaaf === 10) {
+            messageBox.innerHTML = `<p>🎉 10 KALI MAAF?? KAMU OVERDOSE BAIK HATI! 🎉<br> AKU BIKININ SURAT CINTA BUAT KAMU 💌💋</p><p class="gif-effect">✨💖✨💖✨</p>`;
+        } else if(countMintaMaaf === 20) {
+            messageBox.innerHTML = `<p>💎 ISTIMEWA BANGET! KAMU MAHLUK SURGA 💎<br> AKU BAKAL JADI PACAR PALING LUCU SEUMUR HIDUP! 🐣❤️</p>`;
+        } else if(countMintaMaaf > 20 && countMintaMaaf % 7 === 0) {
+            messageBox.innerHTML = `<p>🤣 UDAH ${countMintaMaaf} KALI MAAFIN?! KAMU TERSAYANG SEDUNIA 🤣 <br> Aku nggak bakal bosen minta maaf karena kamu pantas dicintai 🥰</p>`;
+        }
+
+        // tambahan efek kembang api teks
+        if(countMintaMaaf === 3) {
+            reaksiDiv.innerHTML += " 🎆🎇🎆🎇";
+            createFloatingHeart(); createFloatingHeart();
+        }
+        // suara imajiner (tidak ada suara asli, tapi efek visual)
+        const btnMaaf = document.getElementById('maafinBtn');
+        shakeElement(btnMaaf);
+    }
+
+    // tombol BELUM MAAF
+    function belumMaaf() {
+        // tambah efek sedih tapi lucu
+        setMood('nangis');
+        const randomIndex = Math.floor(Math.random() * responBelumMaaf.length);
+        reaksiDiv.innerHTML = `😭 ${responBelumMaaf[randomIndex]} 😭`;
+        // bikin bear goyang lebih dramatis
+        const bear = document.querySelector('.bear-face');
+        bear.style.animation = 'shake 0.4s ease-in-out';
+        setTimeout(() => {
+            bear.style.animation = 'goyangPeluk 2s infinite ease-in-out';
+        }, 400);
+        // buat floating hati sedih? malah floating hati patah? lucu aja
+        const sadHeart = document.createElement('div');
+        sadHeart.classList.add('floating-heart');
+        sadHeart.innerHTML = '😭💔';
+        sadHeart.style.fontSize = '30px';
+        sadHeart.style.left = Math.random() * 90 + '%';
+        sadHeart.style.animationDuration = '3s';
+        document.body.appendChild(sadHeart);
+        setTimeout(() => sadHeart.remove(), 4000);
+        shakeElement(belumBtn);
+        // juga ganti message sementara jadi rayuan gombal
+        const msgBox = document.getElementById('messageBox');
+        const originalMsg = msgBox.innerHTML;
+        msgBox.style.transition = '0.2s';
+        msgBox.style.backgroundColor = '#ffe6f0';
+        msgBox.innerHTML = `<p>😖😖😖 Aku masih berharap kamu maafin aku 😖😖😖<br> 🍫 Aku traktir cokelat sepanjang hayat deh! 🍫</p>`;
+        setTimeout(() => {
+            if(countMintaMaaf === 0 && countMintaMaaf === 0) {
+                // kembalikan ke default jika belum pernah maafin
+                if(countMintaMaaf === 0)
+                    msgBox.innerHTML = `<p>🌸 <strong>Untuk pacarku yang paling imut & manis</strong> 🌸</p>
+                                        <p>Maafin aku yahh... <span class="emoji-besar">🥺👉👈</span><br>
+                                        Aku janji ga akan ngulangin lagi! <br>
+                                        Aku sayang banget sama kamu, jangan ngambek terus dong 💕</p>
+                                        <p class="gif-effect">🐻‍❄️✨🍰🍭</p>`;
+                else 
+                    msgBox.innerHTML = originalMsg;
+            } else {
+                // jika sudah ada count, kita restore ke pesan terakhir yg sesuai count
+                if(countMintaMaaf >=1 && countMintaMaaf<5) {
+                    msgBox.innerHTML = `<p>💗 YEYYY AKHIRNYA KAMU MAAFIN 💗<br> Aku janji sayang kamu lebih dari kemaren! 🥰🐣</p><p class="gif-effect">🌈🍬🍭🎈</p>`;
+                } else if(countMintaMaaf>=5 && countMintaMaaf<10) {
+                    msgBox.innerHTML = `<p>🌟 KAMU MAAFIN AKU SAMPE 5 KALI?? 🌟<br> Hati kamu selembut marshmallow! Aku sayang banget!! 💖</p><p class="gif-effect">🐻‍❄️🧸💘</p>`;
+                } else if(countMintaMaaf>=10) {
+                    msgBox.innerHTML = `<p>🎉 KAMU BENER-BENER TERBAIK! 🎉<br> AKU BAHAGIA BANGET PUNYA KAMU 💋</p><p class="gif-effect">✨💖✨💖✨</p>`;
+                } else {
+                    msgBox.innerHTML = originalMsg;
+                }
+            }
+            msgBox.style.backgroundColor = '#fff6f0';
+        }, 1500);
+    }
+
+    // ========== FUNGSI UPLOAD FOTO (BISA DIGANTI) DENGAN BINGKAI LUCU ==========
+    const photoInput = document.getElementById('photoUpload');
+    const profilePhoto = document.getElementById('profilePhoto');
+    const photoFrameDiv = document.getElementById('photoFrame');
+
+    // Saat gambar diklik, trigger upload foto
+    profilePhoto.addEventListener('click', function(e) {
+        e.stopPropagation();
+        photoInput.click();
+    });
+
+    // Juga area hint bisa diklik
+    const hintDiv = document.getElementById('changePhotoHint');
+    hintDiv.addEventListener('click', function(e) {
+        e.stopPropagation();
+        photoInput.click();
+    });
+
+    // Ketika user memilih file baru
+    photoInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file && (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg' || file.type === 'image/gif')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                profilePhoto.src = e.target.result;
+                // Efek kejutan lucu saat ganti foto
+                reaksiDiv.innerHTML = "📸 WAJAH LUCU MAKIN KELIHATAN! 💖✨";
+                setTimeout(() => {
+                    if(countMintaMaaf === 0) reaksiDiv.innerHTML = "💖 Klik tombol maafin biar aku tenang 💖";
+                    else if(countMintaMaaf > 0) reaksiDiv.innerHTML = "💞 Foto barumu bikin aku makin sayang! 💞";
+                    else reaksiDiv.innerHTML = "🐣 Foto gemes banget sih!";
+                }, 2000);
+                createFloatingHeart();
+                // Animasi tambahan pada bingkai
+                const polaroid = document.querySelector('.polaroid');
+                polaroid.style.animation = 'none';
+                setTimeout(() => {
+                    polaroid.style.animation = 'photoWobble 3s infinite ease-in-out';
+                }, 100);
+            };
+            reader.readAsDataURL(file);
+        } else {
+            alert("Pilih foto dengan format .jpg, .jpeg, .png, atau .gif yaa sayang 😘");
+        }
+    });
+
+    // event handler untuk tombol utama
+    maafBtn.addEventListener('click', tambahMaaf);
+    belumBtn.addEventListener('click', belumMaaf);
+
+    // bikin floating hearts secara periodik meski tanpa klik (biar makin ceria)
+    setInterval(() => {
+        if (Math.random() > 0.6) {
+            createFloatingHeart();
+        }
+    }, 1800);
+
+    // Efek hover pada kartu tambahin bingkai glow
+    const card = document.querySelector('.card');
+    card.addEventListener('mouseenter', () => {
+        card.style.boxShadow = '0 30px 45px rgba(0,0,0,0.25), 0 0 0 12px #fff9, 0 0 0 14px #ff99bb';
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.boxShadow = '0 30px 40px rgba(0,0,0,0.2), 0 0 0 12px #fff9, 0 0 0 14px #ffb7c5';
+    });
+
+    // saat load, bikin beberapa hati
+    for(let i=0;i<6;i++) {
+        setTimeout(() => createFloatingHeart(), i*300);
+    }
+
+    // pesan sambutan gemes
+    console.log("%c💖 Halo Sayang! Maafin aku ya! 💖", "color: #ff6f91; font-size: 18px; font-weight: bold;");
+    
+    // tambahan: efek double klik di kartu bikin pelukan
+    card.addEventListener('dblclick', () => {
+        reaksiDiv.innerHTML = "🤗 PELUKAN DARI AKU UNTUK KAMU 🤗💕";
+        setMood('maaf');
+        for(let i=0;i<8;i++) {
+            setTimeout(() => createFloatingHeart(), i*70);
+        }
+        setTimeout(() => {
+            if(countMintaMaaf === 0) reaksiDiv.innerHTML = "💖 Klik tombol maafin dulu dong biar aku tenang 💖";
+            else reaksiDiv.innerHTML = "💞 Aku sayang kamu selamanya 💞";
+        }, 2000);
+    });
+</script>
+</body>
+</html>
